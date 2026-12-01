@@ -130,9 +130,11 @@
             <table>
               <thead><tr><th scope="col">Data</th><th scope="col">Source</th><th scope="col">Required</th></tr></thead>
               <tbody>
-              <tr><td>Mobile phone number</td><td>You, verified by a one-time code (OTP) sent by SMS</td><td>Yes</td></tr>
-              <tr><td>Full name</td><td>You</td><td>Yes</td></tr>
-              <tr><td>Email address</td><td>You</td><td>Yes</td></tr>
+              <tr><td>Email address</td><td>You, or your Google account if you sign in with Google</td><td>Yes</td></tr>
+              <tr><td>Password</td><td>You, only if you sign up with email. Stored by Firebase Authentication as a one-way hash, and the team never sees it</td><td>Yes for email sign-up</td></tr>
+              <tr><td>Google account name and email</td><td>Google, only if you choose "Continue with Google"</td><td>No</td></tr>
+              <tr><td>Full name</td><td>You (pre-filled from Google when you sign in with Google)</td><td>Yes</td></tr>
+              <tr><td>Mobile phone number</td><td>You. Reviewed by the team. It is not used to sign in</td><td>Clients: before the first order. Pros: before receiving orders</td></tr>
               <tr><td>Gender</td><td>You</td><td>Yes</td></tr>
               <tr><td>Date of birth (to confirm you are 16 or older)</td><td>You</td><td>Yes</td></tr>
               <tr><td>Profile photo</td><td>Your camera or gallery</td><td>Yes for pros, optional for clients</td></tr>
@@ -146,7 +148,7 @@
             <li><strong>Saved places</strong>: the address you type and the map location (latitude and longitude) of each place you save.</li>
             <li><strong>Service regions</strong> you choose and your default region.</li>
             <li><strong>Orders</strong>: requested items, store names, notes, pickup location, initial price, offers received, agreed price, status history and timestamps.</li>
-            <li><strong>On-site job requests</strong> (plumbing, electrical work and cleaning): for plumbing and electrical work, the request type (maintenance, installation or finishing) and your description; for cleaning, the place type (apartment, villa or duplex, office or shop, building stairs) and its details (cleaning type, number of rooms, bathrooms or floors, whether the place is furnished, its approximate area, whether the building entrance is included, and who brings the cleaning supplies) and optional notes. For all three: optional photos of the fault or the place (up to 6, depending on the service and request type), the chosen saved address, the pros who applied, status history and timestamps. These requests have no price in the app.</li>
+            <li><strong>On-site job requests</strong> (plumbing, electrical work and cleaning): for plumbing and electrical work, the request type (maintenance, installation or finishing) and your description. For cleaning, the place type (apartment, villa or duplex, office or shop, building stairs) and its details (cleaning type, number of rooms, bathrooms or floors, whether the place is furnished, its approximate area, whether the building entrance is included, and who brings the cleaning supplies) and optional notes. For all three: optional photos of the fault or the place (up to 6, depending on the service and request type), the chosen saved address, the pros who applied, status history and timestamps. These requests have no price in the app.</li>
             <li><strong>Ratings</strong> you give to pros, and ratings pros give to you.</li>
             <li><strong>Messages</strong> in order chats with the pro handling your order, and in Support chat with us.</li>
           </ul>
@@ -165,9 +167,7 @@
           <ul>
             <li><strong>Device push token</strong> and app version, used to deliver notifications to your device.</li>
             <li><strong>Crash and diagnostic reports</strong> (Firebase Crashlytics): device model, operating system version and technical details of app errors.</li>
-            <li><strong>Usage analytics</strong> (Firebase Analytics): screens used and app events, used in aggregate to improve the app.</li>
-            <li><strong>App integrity signals</strong> (Firebase App Check with Google Play Integrity), used to confirm requests come from the genuine app and not from bots or modified copies.</li>
-          </ul>
+            <li><strong>Usage analytics</strong> (Firebase Analytics): screens used and app events, used in aggregate to improve the app.</li>          </ul>
           <h3>Device permissions</h3>
           <div class="legal-table">
             <table>
@@ -175,9 +175,7 @@
               <tbody>
               <tr><td><strong>Location</strong> (precise/approximate)</td><td>Clients: only when you tap to detect your location. Delivery pros: while Online, the location is sent about every 2 minutes so they receive nearby orders, with a visible notification. Plumbers, electricians and cleaners: <strong>never</strong>. Nothing is collected while offline.</td><td>You can still type your address manually. A delivery pro cannot go Online.</td></tr>
               <tr><td><strong>Camera / photos</strong></td><td>Only when you pick or take a photo, for example the profile photo, documents, request photos or previous-work photos.</td><td>You cannot upload that photo.</td></tr>
-              <tr><td><strong>Notifications</strong></td><td>To alert you about orders, offers, messages and account updates.</td><td>You will not receive alerts; the app still works.</td></tr>
-              <tr><td><strong>SMS code auto-fill</strong></td><td>Android shows you the verification SMS and asks your permission before the app reads that single message to fill the code. We never read your other messages.</td><td>You type the code manually.</td></tr>
-              </tbody>
+              <tr><td><strong>Notifications</strong></td><td>To alert you about orders, offers, messages and account updates.</td><td>You will not receive alerts, but the app still works.</td></tr>              </tbody>
             </table>
           </div>
         </section>
@@ -188,7 +186,8 @@
             <table>
               <thead><tr><th scope="col">Purpose</th><th scope="col">Data used</th></tr></thead>
               <tbody>
-              <tr><td>Create and secure your account, verify your phone number, and keep one active session</td><td>Phone, account data, session data</td></tr>
+              <tr><td>Create and secure your account (email and password, or Google sign-in), and keep one active session</td><td>Email, password, Google account data, session data</td></tr>
+              <tr><td>Review your phone number so the other side of an order can reach you, and pause new orders after a number change until the new number is reviewed</td><td>Phone number and its review status</td></tr>
               <tr><td>Confirm you meet the minimum age (16)</td><td>Date of birth</td></tr>
               <tr><td>Verify pros before they can receive orders, to protect clients</td><td>Pro verification documents, vehicle information</td></tr>
               <tr><td>Connect clients with pros in the right region, create and manage orders and offers</td><td>Regions, places, order data, service type, availability status</td></tr>
@@ -199,7 +198,7 @@
               <tr><td>Show ratings so users can make informed choices</td><td>Ratings</td></tr>
               <tr><td>Send notifications you have enabled</td><td>Push token, notification preferences, language</td></tr>
               <tr><td>Provide customer support and resolve disputes, including cancelling an order by the team</td><td>Support chat, order history, order chat, the cancellation reason</td></tr>
-              <tr><td>Keep the platform safe, detect fraud and abuse, enforce our Terms</td><td>Account data, activity, integrity signals</td></tr>
+              <tr><td>Keep the platform safe, detect fraud and abuse, enforce our Terms</td><td>Account data, activity</td></tr>
               <tr><td>Fix errors and improve the apps</td><td>Crash reports, aggregated analytics</td></tr>
               <tr><td>Comply with Egyptian law and lawful requests from authorities</td><td>Only the data the request legally requires</td></tr>
               </tbody>
@@ -213,8 +212,8 @@
           <h3>The other party of an active order</h3>
           <p>To make an order possible, the client and the pro handling the same order can see each other's:</p>
           <ul>
-            <li>name, profile photo and rating;</li>
-            <li>phone number, so they can call each other about the order;</li>
+            <li>name, profile photo and rating,</li>
+            <li>phone number, so they can call each other about the order,</li>
             <li>the order details, including the pickup location and address.</li>
           </ul>
           <p>Pros can never see clients' saved places that are not part of their order. Clients can never see pros' verification documents.</p>
@@ -223,9 +222,9 @@
           <h3>Clients choosing a pro for an on-site job</h3>
           <p>The pro's public profile (name, photo, rating, member-since date, and the approved bio and previous-work photos where the service uses them) is visible to the client when the pro applies to their request.</p>
           <h3>The team</h3>
-          <p>Only the team behind the apps, or a person the team authorises to help run the apps, can access data, and only when needed: reviewing pro documents, answering support requests, cancelling an order when there is a problem, or investigating a reported problem. Every order cancellation by the team is recorded with its reason.</p>
+          <p>Only the team behind the apps, or a person the team authorises to help run the apps, can access data, and only when needed: reviewing phone numbers and pro documents, answering support requests, cancelling an order when there is a problem, or investigating a reported problem. Every order cancellation by the team is recorded with its reason.</p>
           <h3>Service providers that process data for us</h3>
-          <p>We use <strong>Google Firebase</strong> (Google LLC) to host and run the apps: sign-in, database, file storage, notifications, crash reporting, analytics and app integrity. Google processes this data on our behalf under its own security and privacy commitments, and may store it on servers outside Egypt.</p>
+          <p>We use <strong>Google Firebase</strong> (Google LLC) to host and run the apps: sign-in, database, file storage, notifications, crash reporting and analytics, and Google Sign-In when you choose it. Google processes this data on our behalf under its own security and privacy commitments, and may store it on servers outside Egypt.</p>
           <h3>What we never do</h3>
           <ul>
             <li>We <strong>do not sell</strong> your personal data.</li>
@@ -240,9 +239,9 @@
             <li>All data travels between the app and our servers over encrypted connections (TLS).</li>
             <li>Data is encrypted at rest on Google Cloud servers.</li>
             <li>Strict access rules on the database and file storage: each account can only read and change its own private data, and verification documents are not readable by other users.</li>
-            <li>Sign-in requires verifying your phone number with a one-time code.</li>
-            <li>Only one device session is active per account; signing in on a new device ends the old session.</li>
-            <li>App integrity checks block requests that do not come from the genuine app.</li>
+            <li>Sign-in with email and password, or with Google. Passwords are handled by Firebase Authentication and are never stored in readable form or seen by the team.</li>
+            <li>Phone numbers are reviewed by the team before they are shown to the other side of an order. Changing the number pauses new orders until the new one is reviewed.</li>
+            <li>Only one device session is active per account. Signing in on a new device ends the old session.</li>
             <li>Sensitive values stored on your phone are kept in encrypted storage.</li>
             <li>Access by the team, or anyone the team authorises, is limited to what each task needs.</li>
           </ul>
@@ -254,18 +253,19 @@
           <h3>While your account is active</h3>
           <p>We keep your data while your account is active, because it is needed to provide the service.</p>
           <h3>Deleting your account</h3>
-          <p>You can delete your account at any time from <strong>Account → Delete account</strong> in the app. Deletion is not possible while you have an open order; finish or cancel it first.</p>
+          <p>You can delete your account at any time from <strong>Account → Delete account</strong> in the app. Deletion is not possible while you have an open order. Finish or cancel it first.</p>
           <p>When you delete an account, the following is <strong>deleted automatically</strong>:</p>
           <ul>
-            <li>your name, phone number, profile photo, bio and previous-work photos, which are removed from your public profile;</li>
-            <li>all photos and files you uploaded (profile photo, ID photos, criminal record certificate, request photos and previous-work photos);</li>
-            <li>your saved places (clients) or your verification record, availability status and pending offers or applications (pros);</li>
-            <li>your notifications and your Support chat;</li>
+            <li>your name, phone number, profile photo, bio and previous-work photos, which are removed from your public profile,</li>
+            <li>your phone number review record,</li>
+            <li>all photos and files you uploaded (profile photo, ID photos, criminal record certificate, request photos and previous-work photos),</li>
+            <li>your saved places (clients) or your verification record, availability status and pending offers or applications (pros),</li>
+            <li>your notifications and your Support chat,</li>
             <li>your device tokens, so you stop receiving notifications.</li>
           </ul>
-          <p>If you have <strong>no other active account</strong> in either app (client or pro), your sign-in identity is also deleted: phone number, email, gender and date of birth. Your phone number and email become free to register again.</p>
+          <p>If you have <strong>no other active account</strong> in either app (client or pro), your sign-in identity is also deleted: email, password or Google link, gender and date of birth. Your email becomes free to register again.</p>
           <h3>What remains after deletion</h3>
-          <p>Records of <strong>past orders</strong>, the <strong>messages in those order chats</strong>, and <strong>ratings</strong> stay in our system. They are needed for the other party's history, for accounting, and for handling disputes. These records are no longer linked to your name, photo or phone number; you appear as "<strong>Deleted user</strong>". The text of messages you sent in order chats stays visible to the other party of that order.</p>
+          <p>Records of <strong>past orders</strong>, the <strong>messages in those order chats</strong>, and <strong>ratings</strong> stay in our system. They are needed for the other party's history, for accounting, and for handling disputes. These records are no longer linked to your name, photo or phone number, and you appear as "<strong>Deleted user</strong>". The text of messages you sent in order chats stays visible to the other party of that order.</p>
           <p>Crash reports and analytics are kept by Google Firebase in aggregate form for the retention period set in those services. They do not include your name, phone or documents.</p>
         </section>
 
@@ -273,10 +273,10 @@
           <h2 id="section-7-title"><span class="legal-section__number mono">7</span>Your rights</h2>
           <p>Under Egyptian law you may:</p>
           <ul>
-            <li><strong>access</strong> your data — most of it is visible in your account;</li>
-            <li><strong>correct</strong> your data — edit your profile in the app, or ask Support;</li>
-            <li><strong>delete</strong> your data — delete your account in the app (Section 6);</li>
-            <li><strong>withdraw consent</strong> — turn off notifications or location in the app or your phone settings, or delete your account;</li>
+            <li><strong>access</strong> your data — most of it is visible in your account,</li>
+            <li><strong>correct</strong> your data — edit your profile in the app, or ask Support. A new phone number is reviewed again before it is shown,</li>
+            <li><strong>delete</strong> your data — delete your account in the app (Section 6),</li>
+            <li><strong>withdraw consent</strong> — turn off notifications or location in the app or your phone settings, or delete your account,</li>
             <li><strong>object</strong> to or ask about any processing — contact Support.</li>
           </ul>
           <p>We answer requests within a reasonable time and may ask you to confirm your identity first.</p>
@@ -316,8 +316,8 @@
             <li><a href="index.html#client">Oredo Services for clients</a></li>
             <li><a href="index.html#pro">Oredo Pro for providers</a></li>
             <li><a href="index.html#trust">Trust and safety</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.client" target="_blank" rel="noopener">Get Oredo Services on Google Play</a></li>
-            <li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.pro" target="_blank" rel="noopener">Get Oredo Pro on Google Play</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.client" target="_blank" rel="noopener">Get Oredo Services on Google Play</a></li>
+            <li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.pro" target="_blank" rel="noopener">Get Oredo Pro on Google Play</a></li>
           </ul>
         </div>
         <div>
@@ -335,5 +335,6 @@
       </div>
     </div>
   </footer>
+  <a class="back-to-top" href="#top" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </body>
 </html>

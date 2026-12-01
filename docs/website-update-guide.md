@@ -1,13 +1,13 @@
 # Website Update Guide: Plumbing, Electricity and Cleaning
 
-This guide lists every change the website needs so it matches the apps after the `plumbing_service` branch. It gives the exact English and Arabic text to paste.
+This guide lists every change the website needs so it matches the apps after the `plumbing_service` and `register_with_mail_and_password` branches: the new services, email or Google sign-in instead of phone and SMS code, phone numbers reviewed by the team, and the new Google Play package IDs. It gives the exact English and Arabic text to paste.
 
 | | |
 |---|---|
 | Website repo | `D:/ahmed/work/web/oredoservices` |
 | Public site | https://oredoservices.github.io/oredoservices/ |
 | Pages | `index.html` (root, same content as the English home), `en/index.html`, `ar/index.html`, `en/privacy.html`, `ar/privacy.html`, `en/terms.html`, `ar/terms.html` |
-| Policy wording source | `docs/legal/privacy-policy.md` in this repo (section "Website text for changes 19 to 24") |
+| Policy wording source | `docs/legal/privacy-policy.md` in this repo (sections "Website text for changes 19 to 24" and "Website text for changes 25 to 29") |
 | Marketing facts | `docs/marketing/oredo-business-overview.md` in this repo |
 
 Rules for every edit:
@@ -32,22 +32,27 @@ Rules for every edit:
 | Pro cancels after assignment | Order cancelled | The order goes back to the other pros automatically, never to the same pro again |
 | Finding a service | Home list | Home grid with "View all services", and a services page with search |
 | Notifications | "The service provider…" | Named by the job: pilot, plumber, electrician, cleaner |
+| Sign-in | Phone number with a one-time SMS code | **Email and password, or "Continue with Google".** No SMS code |
+| Phone number | Verified by SMS at sign-in | Not used to sign in. Added in the app and reviewed by the team: clients before their first order, pros as the first verification step. Changing it pauses new orders until the new number is reviewed |
+| App integrity | Firebase App Check (Play Integrity) | Removed |
+| Google Play package IDs | `com.oredo.app.client`, `com.oredo.app.pro` | `com.oredo.services.client`, `com.oredo.services.pro` (new store listings) |
 
 ---
 
 ## 1. Google Play links
 
-Production package IDs:
+The package IDs changed, so these are **new store listings**. Every Google Play link on the site must use the new IDs:
 
-| App | Google Play link |
-|---|---|
-| Oredo Services (client) | https://play.google.com/store/apps/details?id=com.oredo.app.client |
-| Oredo Pro (pro) | https://play.google.com/store/apps/details?id=com.oredo.app.pro |
+| App | Old ID (do not use) | New Google Play link |
+|---|---|---|
+| Oredo Services (client) | `com.oredo.app.client` | https://play.google.com/store/apps/details?id=com.oredo.services.client |
+| Oredo Pro (pro) | `com.oredo.app.pro` | https://play.google.com/store/apps/details?id=com.oredo.services.pro |
 
-Already in place, no change needed:
+To change (they currently use the old IDs). In each one, replace `com.oredo.app.client` with `com.oredo.services.client` and `com.oredo.app.pro` with `com.oredo.services.pro`:
 
 - The two "Download the app on Google Play" badges in the `#download` section of `index.html`, `en/index.html` and `ar/index.html`.
 - The `"url"` of both `MobileApplication` entries in the JSON-LD block of the same three pages.
+- The footer links in `index.html`, `en/index.html`, `ar/index.html`, `en/terms.html` and `ar/terms.html`.
 
 To add:
 
@@ -56,15 +61,15 @@ To add:
 English:
 
 ```html
-<li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.client" target="_blank" rel="noopener">Get Oredo Services on Google Play</a></li>
-<li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.pro" target="_blank" rel="noopener">Get Oredo Pro on Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.client" target="_blank" rel="noopener">Get Oredo Services on Google Play</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.pro" target="_blank" rel="noopener">Get Oredo Pro on Google Play</a></li>
 ```
 
 Arabic:
 
 ```html
-<li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.client" target="_blank" rel="noopener">حمّل خدمات أوريدو من جوجل بلاي</a></li>
-<li><a href="https://play.google.com/store/apps/details?id=com.oredo.app.pro" target="_blank" rel="noopener">حمّل أوريدو برو من جوجل بلاي</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.client" target="_blank" rel="noopener">حمّل خدمات أوريدو من جوجل بلاي</a></li>
+<li><a href="https://play.google.com/store/apps/details?id=com.oredo.services.pro" target="_blank" rel="noopener">حمّل أوريدو برو من جوجل بلاي</a></li>
 ```
 
 > The links return "not found" until both apps are published on Google Play. Publish the website changes on the same day as the apps, or keep the site's current wording until then.
@@ -143,6 +148,18 @@ Feature list, replace with:
 | Pay in cash, no card needed | ادفع كاش، من غير كارت |
 | Rate every order to keep quality high | قيّم كل طلب عشان الجودة تفضل عالية |
 
+Step 1 currently says "Sign up with your phone … one-time SMS code". Replace it:
+
+- Step 1 title, English: `Sign up with your email or Google`
+- Step 1 text, English: `Sign up with your email and a password, or continue with Google in one tap, and complete your profile in under a minute.`
+- Step 1 title, Arabic: `سجّل بإيميلك أو بحساب جوجل`
+- Step 1 text, Arabic: `سجّل بإيميلك وكلمة سر، أو كمّل بحساب جوجل بضغطة واحدة، وكمّل بياناتك في أقل من دقيقة.`
+
+Add one sentence at the end of the step where the client sends the order (or as a small note under the steps):
+
+- English: `Before your first order, add your phone number so your pro can reach you. Our team reviews it once.`
+- Arabic: `قبل أول طلب، ضيف رقم موبايلك عشان مقدم الخدمة يقدر يتواصل معاك. فريقنا بيراجعه مرة واحدة.`
+
 Steps: keep the six existing steps for delivery, then add a short block under them titled **"Plumbing, electrical work and cleaning"** / **"السباكة والكهرباء والتنظيف"** with three steps:
 
 | # | English | Arabic |
@@ -170,7 +187,12 @@ Add one item:
 - English: `Plumbers and electricians: show your previous work to win more clients`
 - Arabic: `السباك وفني الكهرباء: اعرض سابقة أعمالك وكسب عملاء أكتر`
 
-Steps, change step 2 and step 3:
+Steps, change step 1, step 2 and step 3:
+
+- Step 1 title, English: `Sign up with your email or Google`
+- Step 1 text, English: `Download Oredo Pro, sign up with your email or Google, add your phone number for our team to review, and complete your profile with a clear photo of yourself.`
+- Step 1 title, Arabic: `سجّل بإيميلك أو بحساب جوجل`
+- Step 1 text, Arabic: `نزّل أوريدو برو، وسجّل بإيميلك أو بحساب جوجل، وضيف رقم موبايلك عشان فريقنا يراجعه، وكمّل بياناتك بصورة شخصية واضحة.`
 
 - Step 2, English: `Choose your service and areas. Pick delivery, plumbing, electrical work or cleaning, and the parts of Shebin El Qanater you want requests from.`
 - Step 2, Arabic: `اختار خدمتك ومناطقك. توصيل أو سباكة أو كهرباء أو تنظيف، والمناطق اللي عايز توصلك منها طلبات في شبين القناطر.`
@@ -205,7 +227,7 @@ Add a fifth card:
 
 ## 3. Privacy policy (`en/privacy.html`, `ar/privacy.html`)
 
-Apply every item in **"Website text for changes 19 to 24"** in `docs/legal/privacy-policy.md`. It gives the full English and Arabic text for each bullet and table row. In short:
+Apply every item in **"Website text for changes 19 to 24"** and then **"Website text for changes 25 to 29"** in `docs/legal/privacy-policy.md`. They give the full English and Arabic text for each bullet and table row. In short:
 
 | Section | What to replace |
 |---|---|
@@ -216,6 +238,10 @@ Apply every item in **"Website text for changes 19 to 24"** in `docs/legal/priva
 | 3 | Two on-site job rows, a new "cancelled pros" row, and the support row (cancelling an order by the team) |
 | 4 | "Pros an open request was sent to", "Clients choosing a pro", and "The team" bullets |
 | 6 | "Deleted automatically" |
+| 2, Account data (25, 26) | Email, password and Google account rows; the phone row moves down and says it is reviewed by the team, not used to sign in |
+| 2, Automatic data and permissions (27, 28) | Remove the App Check / Play Integrity bullet and the "SMS code auto-fill" permission row |
+| 3, 4, 5 (25, 26, 28) | Account security row (email or Google), new phone review row, "integrity signals" removed, Firebase list without app integrity, Section 5 sign-in and phone review bullets, app integrity bullet removed |
+| 6, 7 (29) | Deleted identity: email, password or Google link; phone review record deleted; a new phone number is reviewed again |
 
 Keep the header box at **Version 1**.
 
@@ -233,6 +259,8 @@ The terms still describe delivery only, and clause 3.1 asks for documents the ap
 | 4.2 | Delivery obligations only (vehicle, items, receipt) | Start the list with `For delivery:` and add a second list: `For plumbing, electrical work and cleaning: arrive at the agreed address, inspect the job before agreeing on a price, do the work safely and to a professional standard, and respect the client's home or premises.` |
 | 5.1 | "Give an accurate address, location and order description" | Add `including accurate photos and details for on-site jobs` |
 | 5.3 | "Pay the pro the agreed price and the cost of the purchased items on delivery." | `Pay the pro the agreed price: for delivery, plus the cost of the purchased items on delivery; for other services, when the job is done.` |
+| 2.4 | "…keeping your phone and verification codes secure." | `You are responsible for all activity on your account and for keeping your password and the email or Google account you sign in with secure.` Arabic: `أنت مسؤول عن كل نشاط يتم على حسابك، وعن الحفاظ على سرية كلمة المرور وأمان البريد الإلكتروني أو حساب جوجل الذي تسجل به الدخول.` |
+| New, after 2.4 | Phone number | `You must add a phone number that you own and can be reached on. The team reviews it before you can place or receive orders, and again if you change it. New orders are paused until the new number is approved.` |
 | 7.1 | "agreed … through the offers in the app" | `For delivery, the price is agreed through the offers in the app. For plumbing, electrical work and cleaning, there is no price in the app: the client and the pro agree on it in person after the inspection.` |
 | New | Cancellation | `A pro may cancel an assigned order before it is completed. The order then goes back to other pros, and it is not offered again to the pro who cancelled. A client may cancel an on-site job until the pro is on the way. The team may cancel an order when there is a problem, and records the reason.` |
 
@@ -245,6 +273,9 @@ The terms still describe delivery only, and clause 3.1 asks for documents the ap
 - [ ] "Coming soon" removed from plumbing and cleaning; electrical work chip added
 - [ ] "Vehicle licence and plate number" removed everywhere (home step 3, terms 3.1)
 - [ ] Privacy policy changes 19 to 24 applied in both languages, still Version 1
+- [ ] Privacy policy changes 25 to 29 applied in both languages (email / Google sign-in, phone review, no SMS, no App Check), still Version 1
+- [ ] "Sign up with your phone" / "سجّل برقم موبايلك" and every SMS-code mention replaced (client step 1, pro step 1, terms 2.4)
+- [ ] Every Google Play link uses `com.oredo.services.client` / `com.oredo.services.pro` (badges, JSON-LD, footers)
 - [ ] Terms clauses updated in both languages
 - [ ] Google Play links added to the footer of all seven pages
 - [ ] Every page checked in Arabic (right to left) and English

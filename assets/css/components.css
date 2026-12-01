@@ -205,3 +205,51 @@
   flex: none;
   color: var(--color-price);
 }
+
+.back-to-top {
+  position: fixed;
+  inset-block-end: var(--space-5);
+  inset-inline-end: var(--space-5);
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-client);
+  color: var(--color-on-client);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s var(--ease-out), background-color 0.2s;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  background: var(--color-client-strong);
+}
+
+.back-to-top svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+@supports (animation-timeline: scroll()) {
+  .back-to-top {
+    animation: back-to-top-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 20rem;
+  }
+
+  @keyframes back-to-top-reveal {
+    from {
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 1rem;
+    }
+
+    to {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+    }
+  }
+}
