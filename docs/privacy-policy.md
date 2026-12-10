@@ -56,7 +56,7 @@ When the policy changes, increase the version number in this box in both languag
 
 The policy covers two kinds of users:
 
-- **Clients:** people who use Oredo Services to request services, such as delivery, plumbing, electrical work and cleaning, from providers.
+- **Clients:** people who use Oredo Services to request services, such as delivery, plumbing, electrical work, carpentry and cleaning, from providers.
 - **Pros:** independent service providers who use Oredo Pro to receive and carry out requests.
 
 One person can hold one client account and one pro account. The two accounts are separate, and each one's data is handled on its own.
@@ -83,10 +83,10 @@ One person can hold one client account and one pro account. The two accounts are
 - Saved places: the typed address and the map location (latitude and longitude).
 - Chosen service regions and the default region.
 - Orders: items, store names, notes, pickup location, initial price, offers received, agreed price, status history and timestamps.
-- On-site job requests (plumbing, electrical work and cleaning):
-  - Plumbing and electrical work: the request type (maintenance, installation or finishing) and the description written by the client.
+- On-site job requests (plumbing, electrical work, carpentry and cleaning):
+  - Plumbing, electrical work and carpentry: the request type (maintenance, installation or finishing) and the description written by the client.
   - Cleaning: the place type (apartment, villa or duplex, office or shop, building stairs) and its details: cleaning type, number of rooms, bathrooms or floors, whether the place is furnished, its approximate area, whether the building entrance is included, and who brings the cleaning supplies. Notes are optional.
-  - For all three: optional photos of the fault or the place (up to 6, depending on the service and request type), the chosen saved address, the pros who applied, status history and timestamps. These requests have no price in the app.
+  - For all four: optional photos of the fault or the place (up to 6, depending on the service and request type), the chosen saved address, the pros who applied, status history and timestamps. These requests have no price in the app.
 - Ratings given and received.
 - Messages in order chats and in Support chat.
 
@@ -95,8 +95,8 @@ One person can hold one client account and one pro account. The two accounts are
 - Service type and work regions.
 - Verification documents: national ID (front and back) and, only for services that require it, a criminal record certificate.
 - Vehicle information, only for services that need a vehicle: the vehicle type (motorcycle, tuk-tuk or bicycle). No plate number or licence photo is collected.
-- Previous work, only for services that need it (such as plumbing and electrical work): 2 to 6 photos of past jobs and an optional short bio (up to 500 characters). They are reviewed by the team before clients can see them.
-- Availability: whether the pro is Online / Available. Delivery pros share their location while Online. Plumbers, electricians and cleaners share only an Available / Unavailable status, never their location.
+- Previous work, only for services that need it (such as plumbing, electrical work and carpentry): 2 to 6 photos of past jobs and an optional short bio (up to 500 characters). They are reviewed by the team before clients can see them.
+- Availability: whether the pro is Online / Available. Delivery pros share their location while Online. Plumbers, electricians, carpenters and cleaners share only an Available / Unavailable status, never their location.
 - Verification status and review notes.
 - Work activity: orders, offers, prices, completed jobs, earnings summaries, ratings, and the orders a pro cancelled after being assigned (so that order is not offered to them again).
 - Messages in order chats and in Support chat.
@@ -111,7 +111,7 @@ One person can hold one client account and one pro account. The two accounts are
 
 | Permission | When it is used | If refused |
 |---|---|---|
-| Location | Clients: only when the user taps to detect their location. Delivery pros: while they are Online, the location is sent about every 2 minutes so they receive nearby orders, with a visible notification. Plumbers, electricians and cleaners: **never**. **Nothing is collected while offline.** | The address can be typed manually. A delivery pro cannot go Online. |
+| Location | Clients: only when the user taps to detect their location. Delivery pros: while they are Online, the location is sent about every 2 minutes so they receive nearby orders, with a visible notification. Plumbers, electricians, carpenters and cleaners: **never**. **Nothing is collected while offline.** | The address can be typed manually. A delivery pro cannot go Online. |
 | Camera / photos | Only when the user picks or takes a photo, for example the profile photo, documents, on-site job request photos or previous-work photos | That photo cannot be uploaded. |
 | Notifications | Order, offer, message and account alerts | No alerts. The app still works. |
 
@@ -227,6 +227,7 @@ All changes below were made in both the Arabic and English pages unless noted.
 | 27 | SMS code auto-fill permission (Section 2) | Listed | **Removed** |
 | 28 | App integrity (Sections 2, 3, 4 and 5) | Firebase App Check with Play Integrity | **Removed.** The apps no longer use App Check |
 | 29 | Account deletion (Section 6) | Identity deleted: phone, email, gender, date of birth | Identity deleted: email, password or Google link, gender, date of birth. The phone review record is deleted too |
+| 30 | Carpentry (Sections 1 and 2) | Delivery, plumbing, electrical work and cleaning | Adds carpentry as an on-site job, handled like plumbing and electrical work: request type and description, optional photos, previous work and bio for carpenters, and an availability status with no location sharing |
 
 ### Website text for change 16
 
@@ -396,6 +397,35 @@ Section 6:
 - Arabic: `إذا لم يكن لديك حساب نشط آخر في أي من التطبيقين، تحذف هوية تسجيل الدخول أيضا (البريد الإلكتروني، وكلمة المرور أو الربط بجوجل، والنوع، وتاريخ الميلاد). ويمكن بعدها التسجيل بنفس البريد الإلكتروني مرة أخرى.`
 
 Section 7, the Correct bullet, English: add `A new phone number is reviewed again before it is shown.` Arabic: `ويراجع رقم الهاتف الجديد مرة أخرى قبل أن يظهر.`
+
+### Website text for change 30
+
+These replace the matching bullets and rows on the website. Text not listed here stays as it is. They supersede the matching text in the section above.
+
+Section 1, the clients bullet:
+
+- English: `Clients: people who use the Oredo Services app to request services (such as delivery, plumbing, electrical work, carpentry and cleaning) from service providers.`
+- Arabic: `العملاء: من يستخدمون تطبيق خدمات أوريدو لطلب خدمات (مثل التوصيل والسباكة والكهرباء والنجارة والتنظيف) من مقدمي الخدمة.`
+
+Section 2, "Client data" list, the on-site job requests bullet:
+
+- English: `On-site job requests (plumbing, electrical work, carpentry and cleaning): for plumbing, electrical work and carpentry, the request type (maintenance, installation or finishing) and your description. For cleaning, the place type (apartment, villa or duplex, office or shop, building stairs) and its details (cleaning type, number of rooms, bathrooms or floors, whether the place is furnished, its approximate area, whether the building entrance is included, and who brings the cleaning supplies) and optional notes. For all four: optional photos of the fault or the place (up to 6, depending on the service and request type), the chosen saved address, the pros who applied, status history and timestamps. These requests have no price in the app.`
+- Arabic: `طلبات الخدمات في الموقع (السباكة والكهرباء والنجارة والتنظيف): في السباكة والكهرباء والنجارة، نوع الطلب (صيانة أو تأسيس أو تشطيب) والوصف الذي تكتبه، وفي التنظيف، نوع المكان (شقة، فيلا أو دوبلكس، مكتب أو محل، سلم العمارة) وتفاصيله (نوع التنظيف، وعدد الغرف أو الحمامات أو الأدوار، وهل المكان مفروش، ومساحته التقريبية، وهل يشمل مدخل العمارة، ومن يحضر أدوات التنظيف) وملاحظات اختيارية. وفي الخدمات الأربع: صور اختيارية للعطل أو المكان (حتى 6 صور حسب الخدمة ونوع الطلب)، والعنوان المحفوظ الذي تختاره، ومقدمو الخدمة الذين تقدموا للطلب، وسجل الحالات والتوقيتات. هذه الطلبات ليس لها سعر داخل التطبيق.`
+
+Section 2, "Pro data" list, the previous work bullet:
+
+- English: `Previous work (only for services that need it, such as plumbing, electrical work and carpentry): 2 to 6 photos of past jobs and an optional short bio (up to 500 characters). The team reviews them before clients can see them.`
+- Arabic: `سابقة الأعمال (للخدمات التي تحتاجها فقط، مثل السباكة والكهرباء والنجارة): من 2 إلى 6 صور لأعمال سابقة ونبذة قصيرة اختيارية (حتى 500 حرف). يراجعها الفريق قبل أن يراها العملاء.`
+
+Section 2, "Pro data" list, the availability bullet:
+
+- English: `Availability: whether you are Online / Available. Delivery pros share their location while Online. Plumbers, electricians, carpenters and cleaners share only an Available / Unavailable status, never their location.`
+- Arabic: `الإتاحة: هل أنت متاح أم لا. مقدمو خدمة التوصيل يشاركون موقعهم أثناء الإتاحة فقط. السباكون وفنيو الكهرباء والنجارون وعمال النظافة يشاركون حالة متاح / غير متاح فقط، ولا يشاركون موقعهم أبدًا.`
+
+Section 2, "Device permissions" table:
+
+- Location row, English: `Clients: only when you tap to detect your location. Delivery pros: while Online, the location is sent about every 2 minutes so they receive nearby orders, with a visible notification. Plumbers, electricians, carpenters and cleaners: never. Nothing is collected while offline.`
+- Location row, Arabic: `العملاء: فقط عند الضغط لتحديد الموقع. مقدمو خدمة التوصيل: أثناء الإتاحة يُرسل الموقع كل دقيقتين تقريبًا لتصلهم الطلبات القريبة، مع إشعار ظاهر. السباكون وفنيو الكهرباء والنجارون وعمال النظافة: أبدًا. لا يُجمع أي شيء أثناء عدم الإتاحة.`
 
 The version stays at `1` because the apps are not in production yet. Changes made before launch are folded into version 1.
 
