@@ -757,7 +757,7 @@
 }
 
 .contact__card .eyebrow {
-  color: var(--color-price);
+  color: var(--color-price-on-ink);
 }
 
 .contact__copy {
@@ -798,8 +798,8 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: var(--radius-sm);
-  background: color-mix(in srgb, var(--color-price) 16%, transparent);
-  color: var(--color-price);
+  background: color-mix(in srgb, var(--color-price-on-ink) 16%, transparent);
+  color: var(--color-price-on-ink);
 }
 
 .contact-channel__icon svg {

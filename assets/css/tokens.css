@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --color-page: light-dark(#F4F7F3, #0C1310);
   --color-surface: light-dark(#FFFFFF, #141D18);
@@ -8,18 +8,19 @@
   --color-ink-soft: light-dark(#4D5E53, #A3B4A9);
   --color-line: light-dark(#D7E1D5, #26352C);
 
-  --color-client: light-dark(#268543, #5FCB7F);
+  --color-client: light-dark(#227A3D, #5FCB7F);
   --color-client-strong: light-dark(#1C6634, #7FDA99);
   --color-client-tint: light-dark(#E3F4E8, #16301F);
   --color-on-client: light-dark(#FFFFFF, #062611);
 
-  --color-pro: light-dark(#0077A8, #5CC6F2);
-  --color-pro-bright: light-dark(#00A8E6, #5CC6F2);
+  --color-pro: light-dark(#006D9A, #5CC6F2);
+  --color-pro-bright: light-dark(#0088BF, #5CC6F2);
   --color-pro-tint: light-dark(#E2F3FA, #10303E);
   --color-on-pro: light-dark(#FFFFFF, #00283A);
 
   --color-price: light-dark(#FFD25A, #F2C14E);
   --color-on-price: #2A1E00;
+  --color-price-on-ink: light-dark(#FFD25A, #7A5100);
 
   --color-heart: light-dark(#D93644, #F2555A);
 
@@ -61,10 +62,4 @@
 
 :root:has(#theme-switch:checked) {
   color-scheme: dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:has(#theme-switch:checked) {
-    color-scheme: light;
-  }
 }
